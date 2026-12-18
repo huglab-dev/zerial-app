@@ -18,6 +18,13 @@ struct SerialTermApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1040, height: 680)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") {
+                    controller.updater.checkForUpdates(userInitiated: true)
+                }
+                .disabled(controller.updater.status == .checking || controller.updater.isInstalling)
+            }
+
             CommandMenu("Session") {
                 Button(controller.session.state.isActiveOrReconnecting ? "Disconnect" : "Connect") {
                     controller.toggleConnection()

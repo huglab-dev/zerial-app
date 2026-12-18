@@ -11,6 +11,7 @@
 		05FFCBE7CB21AAF2E1135CE8 /* SerialSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A885210F8707320B343F6E31 /* SerialSession.swift */; };
 		0FE7EA982916DF4E27E5546E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 578D7B5F63A41516B617E91B /* Assets.xcassets */; };
 		1D68333BF517EC5F8BC330C9 /* PortMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3892464FDD81DA96B537DB0 /* PortMonitor.swift */; };
+		2D1151B159A2593CBCAF7214 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49CFAE37723FB14B8D42AEB2 /* UpdateChecker.swift */; };
 		48DFAA406593035D5A408581 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AD2E470D197DCD03018BD0 /* Models.swift */; };
 		584AA429AD028E5F099FFFB5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727808C56D835B0ED27FDC93 /* ContentView.swift */; };
 		6C3710078681AB4A08A8BF98 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 724DA772558B2173230A8702 /* IOKit.framework */; };
@@ -34,6 +35,7 @@
 /* Begin PBXFileReference section */
 		04AD2E470D197DCD03018BD0 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		20C9BA92F1C8A1E77078EE8F /* Zerial.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Zerial.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		49CFAE37723FB14B8D42AEB2 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		578D7B5F63A41516B617E91B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		724DA772558B2173230A8702 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		727808C56D835B0ED27FDC93 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -71,6 +73,7 @@
 				7303973D2100BA8067B2EAAB /* SerialTermApp.swift */,
 				EAFFC5B26AF6306444F6D0BE /* SessionLogger.swift */,
 				BB2B3E5F1733790C2E16835D /* TerminalViewWrapper.swift */,
+				49CFAE37723FB14B8D42AEB2 /* UpdateChecker.swift */,
 				D66BE1A6FB5EACE8BA73405F /* VirtualPortResponder.swift */,
 			);
 			path = SerialTerm;
@@ -212,6 +215,7 @@
 				711B37AF4F40AAF9DFF4ADF7 /* SerialTermApp.swift in Sources */,
 				B4D25CD88DCEB2AA72FE294E /* SessionLogger.swift in Sources */,
 				D67A36B79B65DAD45DAC2C04 /* TerminalViewWrapper.swift in Sources */,
+				2D1151B159A2593CBCAF7214 /* UpdateChecker.swift in Sources */,
 				F242A7CEB8A6E8C4E4F5D8CF /* VirtualPortResponder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -242,7 +246,7 @@
 				CODE_SIGN_ENTITLEMENTS = SerialTerm/SerialTerm.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Zerial;
@@ -253,7 +257,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.huglab.Zerial;
 				PRODUCT_NAME = Zerial;
 				SDKROOT = macosx;
@@ -332,7 +336,7 @@
 				CODE_SIGN_ENTITLEMENTS = SerialTerm/SerialTerm.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Zerial;
@@ -343,7 +347,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.huglab.Zerial;
 				PRODUCT_NAME = Zerial;
 				SDKROOT = macosx;

@@ -15,14 +15,15 @@ A fast, native macOS serial terminal built with SwiftUI, IOKit, and [SwiftTerm](
 - **Safe Paste Preview** — Preview clipboard contents before sending (`⌘V`), with a warning for multi-line pastes so you never accidentally execute unintended commands.
 - **Serial Break & Local Echo** — Send a hardware Break signal (`⌘B`) and toggle local echo directly from the toolbar/settings popover.
 - **Virtual Test Port (PTY)** — Built-in POSIX PTY simulator (`help`, `colors`, `ping`, `unplug`) for testing the full serial pipeline without physical hardware.
+- **Automatic Daily GitHub Updates** — Checks GitHub Releases once per day (with manual **Zerial → Check for Updates…**), verifies that updates are signed with the same certificate, and installs & relaunches in place.
 
 ## Installation
 
 ### Download Release
 
-1. Download the latest `Zerial-v1.0.0-macOS.zip` from the [Releases](https://github.com/huglab-dev/zerial-app/releases) page.
+1. Download the latest `Zerial-v*-macOS.zip` from the [Releases](https://github.com/huglab-dev/zerial-app/releases) page.
 2. Unzip and drag `Zerial.app` into `/Applications`.
-3. If macOS Gatekeeper warns about an unsigned app, right-click `Zerial.app` → **Open**, or run:
+3. Releases are signed consistently with the `Zerial Developer` certificate so macOS preserves your trust across updates. On first install, right-click `Zerial.app` → **Open**, or run:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Zerial.app
    ```
@@ -64,4 +65,6 @@ xcodebuild -project Zerial.xcodeproj -scheme Zerial -configuration Release -skip
 - `SerialTerm/TerminalViewWrapper.swift` — SwiftTerm bridge, Catppuccin Mocha theme, and paste preview
 - `SerialTerm/SessionLogger.swift` — Asynchronous session file logging with ANSI stripping & timestamps
 - `SerialTerm/VirtualPortResponder.swift` — Built-in POSIX PTY virtual test console
+- `SerialTerm/UpdateChecker.swift` — Daily GitHub Releases update checker with signature-verified in-place install
 - `SerialTerm/Models.swift` — Serial settings, profiles, and theme palette
+- `scripts/release.sh` — Consistently signed Release build, verification, and GitHub Release script

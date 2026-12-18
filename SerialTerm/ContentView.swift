@@ -8,6 +8,7 @@ final class SerialAppController: ObservableObject {
     let logger: SessionLogger
     let session: SerialSession
     let bridge: TerminalBridge
+    let updater: UpdateChecker
 
     @Published var profiles: [SerialProfile]
     @Published var selectedPortPath: String?
@@ -29,11 +30,13 @@ final class SerialAppController: ObservableObject {
             initialSettings: initialSettings
         )
         let terminalBridge = TerminalBridge()
+        let updateChecker = UpdateChecker()
 
         self.portMonitor = monitor
         self.logger = sessionLogger
         self.session = serialSession
         self.bridge = terminalBridge
+        self.updater = updateChecker
         self.profiles = ProfileStore.load()
 
         // Wire terminal I/O
@@ -49,6 +52,7 @@ final class SerialAppController: ObservableObject {
         sessionLogger.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
         serialSession.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
         terminalBridge.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
+        updateChecker.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
 
         // Sync selectedPortPath when auto-reconnect attaches to a new BSD device path
         serialSession.$state
@@ -75,6 +79,7 @@ final class SerialAppController: ObservableObject {
         }
 
         syncProfileSelectionWithCurrentSettings()
+        updateChecker.startScheduledChecks()
     }
 
     var selectedPort: SerialPortInfo? {
@@ -181,6 +186,7 @@ struct ContentView: View {
     private var session: SerialSession { controller.session }
     private var portMonitor: PortMonitor { controller.portMonitor }
     private var logger: SessionLogger { controller.logger }
+    private var updater: UpdateChecker { controller.updater }
 
     private let chromeBarColor = Color(hex: 0x181825)
     private let terminalBgColor = Color(hex: 0x1E1E2E)
@@ -252,6 +258,14 @@ struct ContentView: View {
             set: { controller.bridge.pendingPastePreview = $0 }
         )) { preview in
             pastePreviewSheet(preview)
+        }
+        .sheet(isPresented: Binding(
+            get: { controller.updater.isPresentingUpdateSheet },
+            set: { controller.updater.isPresentingUpdateSheet = $0 }
+        )) {
+            if let update = controller.updater.availableUpdate {
+                updateAvailableSheet(update)
+            }
         }
     }
 
@@ -655,6 +669,49 @@ struct ContentView: View {
                 }
                 .padding(.top, 2)
             }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Updates")
+                        .font(.headline)
+                    Spacer()
+                    Text("v\(updater.currentVersion)")
+                        .font(.system(size: 11, design: .monospaced))
+                        .foregroundStyle(CatppuccinMocha.subtext0)
+                }
+
+                Toggle("Check for updates daily", isOn: Binding(
+                    get: { updater.autoCheckEnabled },
+                    set: { updater.autoCheckEnabled = $0 }
+                ))
+
+                HStack(spacing: 8) {
+                    if let update = updater.availableUpdate {
+                        Button("Update to \(update.tagName)…") {
+                            showSettingsPopover = false
+                            updater.isPresentingUpdateSheet = true
+                        }
+                        .controlSize(.small)
+                        .buttonStyle(.borderedProminent)
+                    } else {
+                        Button(updater.status == .checking ? "Checking…" : "Check for Updates") {
+                            updater.checkForUpdates(userInitiated: true)
+                        }
+                        .controlSize(.small)
+                        .disabled(updater.status == .checking || updater.isInstalling)
+                    }
+
+                    Spacer()
+
+                    if let lastChecked = updater.lastCheckedDate {
+                        Text(lastChecked, style: .relative)
+                            .font(.caption2)
+                            .foregroundStyle(CatppuccinMocha.overlay0)
+                    }
+                }
+            }
         }
         .padding(16)
         .frame(width: 340)
@@ -740,6 +797,32 @@ struct ContentView: View {
 
     private var statusBarRight: some View {
         HStack(spacing: 10) {
+            if let update = updater.availableUpdate {
+                Button {
+                    updater.isPresentingUpdateSheet = true
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "arrow.down.circle.fill")
+                            .font(.system(size: 10.5))
+                        Text("Update \(update.tagName)")
+                            .font(.system(size: 11, weight: .medium, design: .monospaced))
+                    }
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3)
+                    .background(
+                        Capsule()
+                            .fill(CatppuccinMocha.blue.opacity(0.16))
+                    )
+                    .overlay(
+                        Capsule()
+                            .strokeBorder(CatppuccinMocha.blue.opacity(0.45), lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(CatppuccinMocha.blue)
+                .help("New version available on GitHub")
+            }
+
             if let logURL = logger.currentLogURL {
                 Button {
                     logger.openCurrentLogInFinder()
@@ -936,6 +1019,95 @@ struct ContentView: View {
         }
         .padding(18)
         .frame(width: 440)
+    }
+
+    // MARK: - Update Available Sheet
+
+    private func updateAvailableSheet(_ update: AvailableUpdate) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Update Available")
+                    .font(.headline)
+
+                Spacer()
+
+                HStack(spacing: 6) {
+                    Text("v\(updater.currentVersion) → \(update.tagName)")
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .foregroundStyle(CatppuccinMocha.blue)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(CatppuccinMocha.blue.opacity(0.14)))
+
+                    if let size = update.formattedAssetSize {
+                        Text(size)
+                            .font(.system(size: 11, design: .monospaced))
+                            .foregroundStyle(CatppuccinMocha.subtext0)
+                    }
+                }
+            }
+
+            if !update.releaseNotes.isEmpty {
+                ScrollView {
+                    Text(update.releaseNotes)
+                        .font(.system(size: 12))
+                        .foregroundStyle(CatppuccinMocha.text)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                }
+                .frame(minHeight: 80, maxHeight: 200)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(CatppuccinMocha.crust)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
+                )
+            }
+
+            if case .installing(let message) = updater.status {
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(CatppuccinMocha.subtext0)
+                }
+            }
+
+            HStack {
+                Button("Skip This Version") {
+                    updater.skipVersion(update.tagName)
+                }
+                .disabled(updater.isInstalling)
+
+                Spacer()
+
+                Button("GitHub") {
+                    updater.openReleasePage(update)
+                }
+                .disabled(updater.isInstalling)
+
+                Button("Later") {
+                    updater.isPresentingUpdateSheet = false
+                }
+                .keyboardShortcut(.cancelAction)
+                .disabled(updater.isInstalling)
+
+                if update.downloadURL != nil {
+                    Button("Install & Relaunch") {
+                        updater.installUpdate(update)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(updater.isInstalling)
+                }
+            }
+        }
+        .padding(18)
+        .frame(width: 460)
     }
 }
 

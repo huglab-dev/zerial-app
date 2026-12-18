@@ -226,4 +226,55 @@ final class SerialTermTests: XCTestCase {
         XCTAssertEqual(longPreview.menuSubtitle.count, 52)
         XCTAssertTrue(longPreview.menuSubtitle.hasSuffix("…"))
     }
+
+    func testAppVersionComparison() throws {
+        let v100 = try XCTUnwrap(AppVersion("1.0.0"))
+        let v100v = try XCTUnwrap(AppVersion("v1.0.0"))
+        let v10 = try XCTUnwrap(AppVersion("1.0"))
+        let v101 = try XCTUnwrap(AppVersion("v1.0.1"))
+        let v110 = try XCTUnwrap(AppVersion("1.1.0"))
+        let v200 = try XCTUnwrap(AppVersion("2.0.0"))
+        let v101Beta = try XCTUnwrap(AppVersion("v1.0.1-beta.1"))
+
+        XCTAssertEqual(v100, v100v)
+        XCTAssertEqual(v100, v10)
+        XCTAssertLessThan(v100, v101)
+        XCTAssertLessThan(v101Beta, v101)
+        XCTAssertLessThan(v101, v110)
+        XCTAssertLessThan(v110, v200)
+        XCTAssertNil(AppVersion(""))
+        XCTAssertNil(AppVersion("not-a-version"))
+    }
+
+    func testUpdateCheckDailyScheduleAndEvaluation() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertTrue(UpdateChecker.isCheckDue(lastChecked: nil, now: now))
+        XCTAssertFalse(UpdateChecker.isCheckDue(lastChecked: now.addingTimeInterval(-3600), now: now))
+        XCTAssertFalse(UpdateChecker.isCheckDue(lastChecked: now.addingTimeInterval(-86_399), now: now))
+        XCTAssertTrue(UpdateChecker.isCheckDue(lastChecked: now.addingTimeInterval(-86_400), now: now))
+
+        let release = GitHubRelease(
+            tagName: "v1.2.0",
+            name: "Zerial v1.2.0",
+            body: "New features",
+            htmlURL: URL(string: "https://github.com/huglab-dev/zerial-app/releases/tag/v1.2.0")!,
+            prerelease: false,
+            draft: false,
+            assets: [
+                GitHubRelease.Asset(
+                    name: "Zerial-v1.2.0-macOS.zip",
+                    browserDownloadURL: URL(string: "https://github.com/huglab-dev/zerial-app/releases/download/v1.2.0/Zerial-v1.2.0-macOS.zip")!,
+                    size: 4_500_000
+                )
+            ]
+        )
+
+        let update = try XCTUnwrap(UpdateChecker.evaluateUpdate(release: release, currentVersion: "1.0.1"))
+        XCTAssertEqual(update.tagName, "v1.2.0")
+        XCTAssertEqual(update.version, "1.2.0")
+        XCTAssertEqual(update.downloadURL?.lastPathComponent, "Zerial-v1.2.0-macOS.zip")
+
+        XCTAssertNil(UpdateChecker.evaluateUpdate(release: release, currentVersion: "1.2.0"))
+        XCTAssertNil(UpdateChecker.evaluateUpdate(release: release, currentVersion: "2.0.0"))
+    }
 }

@@ -304,6 +304,9 @@ enum PreferenceKeys {
     static let localEcho = "SerialTerm.localEcho"
     static let confirmPaste = "SerialTerm.confirmPaste"
     static let terminalFontSize = "SerialTerm.terminalFontSize"
+    static let autoCheckUpdates = "SerialTerm.autoCheckUpdates"
+    static let lastUpdateCheckDate = "SerialTerm.lastUpdateCheckDate"
+    static let skippedUpdateVersion = "SerialTerm.skippedUpdateVersion"
 }
 
 // MARK: - Clipboard Preview
