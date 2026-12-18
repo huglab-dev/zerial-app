@@ -1,0 +1,25 @@
+# macOS / Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+*.ipa
+*.zip
+*.dmg
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+
+# Profiling & coverage
+*.profraw
+*.profdata
+
+# SwiftPM
+.build/
+.swiftpm/
