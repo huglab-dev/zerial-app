@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Source for docs/features.png (2000x1200). To render, open headless in any Chromium browser on macOS:
+  --headless --window-size=1000,600 --force-device-scale-factor=2 --default-background-color=00000000 --screenshot=docs/features.png
+  Colors come from CatppuccinMocha in SerialTerm/Models.swift.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zerial features</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  svg { display: block; width: 1000px; height: 600px; font-family: -apple-system, system-ui, sans-serif; }
+  text { fill: #CDD6F4; }
+  .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3.2px; fill: #89B4FA; }
+  .title { font-size: 70px; font-weight: 700; letter-spacing: -1.8px; fill: #F2F5FF; }
+  .panel-title { font-size: 37px; font-weight: 600; letter-spacing: -.5px; fill: #F2F5FF; }
+  .h { font-size: 32px; font-weight: 600; fill: #F2F5FF; }
+  .p { font-size: 26px; fill: #A6ADC8; }
+  .panel { fill: #fff; fill-opacity: .05; stroke: #fff; stroke-opacity: .14; stroke-width: 2; }
+  .row { fill: #fff; fill-opacity: .055; stroke: #fff; stroke-opacity: .11; stroke-width: 2; }
+  .tile { fill: #89B4FA; fill-opacity: .2; }
+  .icon { fill: none; stroke: #89B4FA; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .warm .tile { fill: #FAB387; }
+  .warm .icon { stroke: #FAB387; }
+  .key { fill: #fff; fill-opacity: .09; stroke: #fff; stroke-opacity: .16; stroke-width: 1.5; }
+  .keycap { font-size: 26px; font-weight: 500; text-anchor: middle; }
+  .lead { fill: none; stroke: #8C93B0; stroke-width: 2; }
+  .dot { fill: #A6ADC8; }
+  .mono, .mono text { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 23px; white-space: pre; }
+  .control { fill: #2B2C40; stroke: #fff; stroke-opacity: .16; stroke-width: 1.5; }
+  .control-text { font-size: 21px; font-weight: 500; }
+  .chevron { fill: none; stroke: #A6ADC8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 2000 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zerial features">
+  <defs>
+    <radialGradient id="cool" gradientUnits="userSpaceOnUse" cx="300" cy="480" r="860">
+      <stop offset="0" stop-color="#3E5C96" stop-opacity=".62"/><stop offset=".5" stop-color="#2C4070" stop-opacity=".34"/><stop offset="1" stop-color="#1E1E2E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" gradientUnits="userSpaceOnUse" cx="1960" cy="1200" r="760">
+      <stop offset="0" stop-color="#FAB387" stop-opacity=".36"/><stop offset=".5" stop-color="#FAB387" stop-opacity=".12"/><stop offset="1" stop-color="#FAB387" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="win"><rect x="80" y="330" width="550" height="370" rx="26"/></clipPath>
+  </defs>
+
+  <rect width="2000" height="1200" rx="64" fill="#141420"/>
+  <rect width="2000" height="1200" rx="64" fill="url(#cool)"/>
+  <rect width="2000" height="1200" rx="64" fill="url(#warm)"/>
+
+  <text class="eyebrow" x="80" y="104">SERIAL TERMINAL FOR MAC</text>
+  <text class="title" x="78" y="192">Unplug it. Carry on.</text>
+
+  <!-- Cable, plug and adapter -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M180 700v62a50 50 0 0 0 50 50h48" stroke="#89B4FA" stroke-width="10"/>
+  </g>
+  <rect x="274" y="778" width="84" height="68" rx="14" fill="#89B4FA"/>
+  <rect x="358" y="790" width="50" height="44" rx="4" fill="#CDD6F4"/>
+  <rect x="376" y="799" width="12" height="9" rx="2" fill="#45475A"/><rect x="376" y="816" width="12" height="9" rx="2" fill="#45475A"/>
+  <path d="M421 812h34M445 801l11 11-11 11" fill="none" stroke="#A6E3A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="470" y="766" width="160" height="92" rx="18" fill="#313244" stroke="#6C7086" stroke-width="2"/>
+  <rect x="470" y="788" width="14" height="48" rx="3" fill="#11111B"/>
+  <circle cx="520" cy="812" r="8" fill="#A6E3A1"/>
+  <rect x="544" y="794" width="60" height="10" rx="5" fill="#6C7086"/><rect x="544" y="819" width="40" height="10" rx="5" fill="#6C7086"/>
+
+  <!-- Zerial window -->
+  <g clip-path="url(#win)">
+    <rect x="80" y="330" width="550" height="370" fill="#1E1E2E"/>
+    <rect x="80" y="330" width="550" height="76" fill="#181825"/>
+    <rect x="80" y="405" width="550" height="2" fill="#fff" fill-opacity=".1"/>
+  </g>
+  <rect x="80" y="330" width="550" height="370" rx="26" fill="none" stroke="#89B4FA" stroke-opacity=".75" stroke-width="2"/>
+  <g fill="#585B70"><circle cx="112" cy="368" r="7"/><circle cx="134" cy="368" r="7"/><circle cx="156" cy="368" r="7"/></g>
+  <circle cx="190" cy="368" r="14" fill="#A6E3A1" fill-opacity=".2"/><circle cx="190" cy="368" r="8" fill="#A6E3A1"/>
+  <rect class="control" x="216" y="346" width="240" height="44" rx="11"/>
+  <text class="control-text" x="232" y="375.5">USB-Serial Adapter</text>
+  <path class="chevron" d="M431 364l5-5 5 5M431 372l5 5 5-5"/>
+  <rect class="control" x="468" y="346" width="140" height="44" rx="11"/>
+  <text class="control-text" x="484" y="375.5">115200</text>
+  <path class="chevron" d="M583 364l5-5 5 5M583 372l5 5 5-5"/>
+  <g class="mono">
+    <text x="110" y="460"><tspan fill="#A6E3A1">serial&gt;</tspan> ping</text>
+    <text x="110" y="504"><tspan fill="#CBA6F7">PONG</tspan> @ 11:08:42.194</text>
+    <text x="110" y="560" style="fill:#F9E2AF">--- Connection lost ---</text>
+    <text x="110" y="604" style="fill:#A6E3A1">--- Reconnected ---</text>
+    <text x="110" y="660"><tspan fill="#A6E3A1">serial&gt;</tspan></text>
+    <rect x="222" y="638" width="14" height="28" rx="2" fill="#89B4FA"/>
+  </g>
+
+  <!-- Callouts -->
+  <path class="lead" d="M400 346l42-50h234"/><circle class="dot" cx="400" cy="346" r="5"/>
+  <text class="h" x="692" y="307">Ports</text>
+  <text class="p" x="692" y="347">Adapters listed by</text><text class="p" x="692" y="383">their USB name</text>
+  <path class="lead" d="M608 368h34l20 98h14"/><circle class="dot" cx="608" cy="368" r="5"/>
+  <text class="h" x="692" y="477">Baud rate</text>
+  <text class="p" x="692" y="517">300 to 921600,</text><text class="p" x="692" y="553">changed live</text>
+  <path class="lead" d="M392 597h250l20 39h14"/><circle class="dot" cx="392" cy="597" r="5"/>
+  <text class="h" x="692" y="647">Auto-reconnect</text>
+  <text class="p" x="692" y="687">Resumes when the</text><text class="p" x="692" y="723">adapter is back</text>
+
+  <text class="h" x="80" y="1032">Profiles</text>
+  <text class="p" x="80" y="1074">Save your settings and</text><text class="p" x="80" y="1110">switch from the toolbar.</text>
+  <text class="h" x="540" y="1032">No hardware needed</text>
+  <text class="p" x="540" y="1074">Try it with the built-in</text><text class="p" x="540" y="1110">virtual test port.</text>
+
+  <!-- Shortcuts -->
+  <rect class="panel" x="1009" y="81" width="910" height="1038" rx="46"/>
+  <text class="panel-title" x="1057" y="157">One shortcut away</text>
+    <g class="card">
+      <rect class="row" x="1043" y="203" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="226" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 243) scale(2.0833)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></g>
+      <text class="h" x="1177" y="261">Connect</text>
+      <text class="p" x="1177" y="298">Open or close the selected port</text>
+      <rect class="key" x="1812" y="245" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="278">C</text>
+      <rect class="key" x="1758" y="245" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="278">⌘</text>
+      <rect class="key" x="1704" y="245" width="46" height="47" rx="11"/><text class="keycap" x="1727" y="278">⇧</text>
+    </g>
+    <g class="card">
+      <rect class="row" x="1043" y="353" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="376" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 393) scale(2.0833)"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13 3v6h6M9 13h6M9 17h4"/></g>
+      <text class="h" x="1177" y="411">Log session</text>
+      <text class="p" x="1177" y="448">Save to file, with timestamps if you like</text>
+      <rect class="key" x="1812" y="395" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="428">L</text>
+      <rect class="key" x="1758" y="395" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="428">⌘</text>
+    </g>
+    <g class="card">
+      <rect class="row" x="1043" y="504" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="527" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 544) scale(2.0833)"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.2"/><path d="M9 14l2.2 2.2L15.2 12"/></g>
+      <text class="h" x="1177" y="562">Safe paste</text>
+      <text class="p" x="1177" y="599">See the text before it is sent</text>
+      <rect class="key" x="1812" y="546" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="579">V</text>
+      <rect class="key" x="1758" y="546" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="579">⌘</text>
+    </g>
+    <g class="card">
+      <rect class="row" x="1043" y="654" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="677" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 694) scale(2.0833)"><path d="M2.5 8H8v8h8V8h5.5"/></g>
+      <text class="h" x="1177" y="712">Send Break</text>
+      <text class="p" x="1177" y="749">A real Break signal to the device</text>
+      <rect class="key" x="1812" y="696" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="729">B</text>
+      <rect class="key" x="1758" y="696" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="729">⌘</text>
+    </g>
+    <g class="card">
+      <rect class="row" x="1043" y="805" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="828" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 845) scale(2.0833)"><path d="M8.5 20 3.8 15.3a1.8 1.8 0 0 1 0-2.6l8.9-8.9a1.8 1.8 0 0 1 2.6 0l4.9 4.9a1.8 1.8 0 0 1 0 2.6L11.5 20zM8 8.5l7.5 7.5M8.5 20H20"/></g>
+      <text class="h" x="1177" y="863">Clear terminal</text>
+      <text class="p" x="1177" y="900">Wipe the screen and scrollback</text>
+      <rect class="key" x="1812" y="847" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="880">K</text>
+      <rect class="key" x="1758" y="847" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="880">⌘</text>
+    </g>
+    <g class="card warm">
+      <rect class="row" x="1043" y="955" width="842" height="130" rx="30"/>
+      <rect class="tile" x="1066" y="978" width="84" height="84" rx="21"/>
+      <g class="icon" transform="translate(1083 995) scale(2.0833)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></g>
+      <text class="h" x="1177" y="1013">Zoom</text>
+      <text class="p" x="1177" y="1050">Larger text. ⌘ − makes it smaller</text>
+      <rect class="key" x="1812" y="997" width="46" height="47" rx="11"/><text class="keycap" x="1835" y="1030">+</text>
+      <rect class="key" x="1758" y="997" width="46" height="47" rx="11"/><text class="keycap" x="1781" y="1030">⌘</text>
+    </g>
+</svg>
+</body>
+</html>

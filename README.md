@@ -6,6 +6,8 @@ A fast, native macOS serial terminal built with SwiftUI, IOKit, and [SwiftTerm](
 
 ## Features
 
+![Zerial features](docs/features.png)
+
 - **Native macOS Terminal** — Powered by SwiftTerm with full ANSI/VT100 color support, smooth scrolling, scroll-to-bottom indicator, and zoom controls.
 - **Automatic Port Discovery** — Real-time `/dev/cu.*` monitoring via IOKit with USB product/vendor names and optional filtering of system ports (Bluetooth, debug).
 - **Live Serial Parameters** — Change baud rate (standard rates from 300 to 921600 plus custom baud rates), data bits (5–8), parity (None/Even/Odd), stop bits (1–2), and Backspace mode (`DEL 0x7F` or `BS 0x08`) on the fly.
